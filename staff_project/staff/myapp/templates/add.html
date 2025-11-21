@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Добавить сотрудника{% endblock %}
+{% block header %}Добавить сотрудника{% endblock %}
+
+{% block content %}
+<div class="add-card">
+    <h2 class="add-card-title">Новый сотрудник</h2>
+    <form method="POST" class="add-form">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit" class="btn-save">СОХРАНИТЬ</button>
+    </form>
+</div>
+{% endblock %}

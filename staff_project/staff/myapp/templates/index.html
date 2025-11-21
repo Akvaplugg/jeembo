@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Список сотрудников{% endblock %}
+{% block header %}Список сотрудников{% endblock %}
+
+{% block content %}
+<div class="table-wrapper">
+    <table class="employees-table">
+        <thead>
+            <tr>
+                <th>Таб.<br>номер</th>
+                <th>ФИО</th>
+                <th>email</th>
+                <th>телефон</th>
+                <th>должность</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for employee in employees %}
+            <tr>
+                <td>{{ employee.number }}</td>
+                <td>{{ employee.fio }}</td>
+                <td>{{ employee.email }}</td>
+                <td>{{ employee.phone }}</td>
+                <td>{{ employee.spec }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
